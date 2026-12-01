@@ -248,8 +248,8 @@ _GENERIC_ANSWER = (
     "- *How many vacation days do I get?* (HR & Benefits)\n"
     "- *How do I set up the VPN?* (IT & Tech Support)\n"
     "- *What discount can I approve?* (Sales & Procurement)\n\n"
-    "Deploy the full stack (see `DEPLOYMENT.md`) to connect a real LLM and your own "
-    "documents."
+    "Deploy the full stack (see the Deployment options section in the README) to "
+    "connect a real LLM and your own documents."
 )
 
 _DEMO_MODEL_ID = "demo-llama-3.2-3b-instruct"

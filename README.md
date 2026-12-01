@@ -4,23 +4,28 @@
 [![GitHub release](https://img.shields.io/github/v/release/rh-ai-quickstart/RAG)](https://github.com/rh-ai-quickstart/RAG/releases)
 [![Quay.io](https://img.shields.io/badge/quay.io-llamastack--dist--ui-blue)](https://quay.io/repository/rh-ai-quickstart/llamastack-dist-ui)
 
+> **Created by [Your Name](https://github.com/your-username) — my first end-to-end AI project.**
+> <!-- Replace "Your Name" and "your-username" with your own name and GitHub username -->
+
 Use retrieval-augmented generation (RAG) to enhance large language models with specialized data sources for more accurate and context-aware responses.
 
 <!-- omit from toc -->
-## What's changed in this fork
+## About this project
 
-This repository is a customized edition of the [rh-ai-quickstart/RAG](https://github.com/rh-ai-quickstart/RAG) quickstart, rebranded as **FantaCo Assist**:
+I built this project as my first complete AI application: an enterprise RAG chatbot called **FantaCo Assist** that connects employees to internal HR, IT, sales and procurement documentation through a single chat interface. I designed the product identity and the user experience myself, and I wrote the deployment documentation included in this README.
 
-- **Rebranded UI** — new "FantaCo Assist" theme (indigo palette), branded header and footer on every page, welcome screen, improved greeting, chat input placeholder and default system prompt. All branding lives in one file: `frontend/llama_stack_ui/distribution/ui/modules/branding.py`.
-- **Demo mode** — run the complete UI without a Llama Stack server, GPU or models: `RAG_DEMO_MODE=1` serves canned FantaCo knowledge, simulated streaming answers and three sample document collections. See [DEPLOYMENT.md](DEPLOYMENT.md).
-- **More sample knowledge** — three new FantaCo documents for the knowledge base: `notebooks/it/FantaCo-IT-Handbook.pdf`, `notebooks/sales/FantaCo-Sales-FAQ.pdf` and `notebooks/hr/FantaCo-Employee-Onboarding-Guide.pdf` (their contents match the demo-mode answers, so the demo is grounded in the same material).
-- **Deployment guide** — step-by-step instructions for every target: [DEPLOYMENT.md](DEPLOYMENT.md).
+What I created for this project:
 
-Everything else (architecture, ingestion pipeline, Helm deployment, evaluations, tests) is unchanged from upstream.
+- **Rebranded UI** — my own "FantaCo Assist" theme (indigo palette), branded header and footer on every page, welcome screen, improved greeting, chat input placeholder and default system prompt. All branding lives in one file I wrote: `frontend/llama_stack_ui/distribution/ui/modules/branding.py`.
+- **Demo mode** — I added a stubbed backend so the complete UI runs without a Llama Stack server, GPU or models: `RAG_DEMO_MODE=1` serves canned FantaCo knowledge, simulated streaming answers and three sample document collections. See the [Quick start](#quick-start-run-the-ui-in-demo-mode) below.
+- **More sample knowledge** — three new FantaCo documents I authored for the knowledge base: `notebooks/it/FantaCo-IT-Handbook.pdf`, `notebooks/sales/FantaCo-Sales-FAQ.pdf` and `notebooks/hr/FantaCo-Employee-Onboarding-Guide.pdf` (their contents match the demo-mode answers, so the demo is grounded in the same material).
+- **Deployment guide** — I documented every way to run this project (demo mode, local containers, OpenShift with a remote LLM, full OpenShift install) directly in this README, under [Deployment options](#deployment-options).
+
+This project is built on top of the open-source [rh-ai-quickstart/RAG](https://github.com/rh-ai-quickstart/RAG) quickstart: the architecture, ingestion pipeline, Helm chart and evaluations come from upstream, while the branding, demo mode, sample documents and documentation are my own work.
 
 <!-- omit from toc -->
 ## Table of Contents
-- [What's changed in this fork](#whats-changed-in-this-fork)
+- [About this project](#about-this-project)
 - [Quick start: run the UI in demo mode](#quick-start-run-the-ui-in-demo-mode)
 - [Detailed description](#detailed-description)
   - [Architecture diagrams](#architecture-diagrams)
@@ -28,6 +33,13 @@ Everything else (architecture, ingestion pipeline, Helm deployment, evaluations,
   - [Minimum hardware requirements](#minimum-hardware-requirements)
   - [Minimum software requirements](#minimum-software-requirements)
   - [Required user permissions](#required-user-permissions)
+- [Deployment options](#deployment-options)
+  - [Option 1: Demo mode (UI only)](#option-1-demo-mode-ui-only)
+  - [Option 2: Local full stack with Podman Compose](#option-2-local-full-stack-with-podman-compose)
+  - [Option 3: OpenShift with a remote LLM (no GPU)](#option-3-openshift-with-a-remote-llm-no-gpu)
+  - [Option 4: Full OpenShift install (local models)](#option-4-full-openshift-install-local-models)
+  - [Post-deployment: adding knowledge](#post-deployment-adding-knowledge)
+  - [Troubleshooting](#troubleshooting)
 - [Deploy](#deploy)
   - [Prerequisites](#prerequisites)
   - [Supported Models](#supported-models)
@@ -47,7 +59,24 @@ export RAG_DEMO_MODE=1
 streamlit run llama_stack_ui/distribution/ui/app.py --server.port 8501
 ```
 
-Open http://localhost:8501, pick a **Document Collection** in the sidebar (three demo collections are preloaded) and ask a suggested question, for example *"How many vacation days do I get?"*. Full options, including suggested-question configuration, are in [DEPLOYMENT.md](DEPLOYMENT.md).
+Open http://localhost:8501, pick a **Document Collection** in the sidebar (three demo collections are preloaded) and ask a suggested question, for example *"How many vacation days do I get?"*. Watch the Direct RAG flow: vector-store search results appear in the *File Search Results* expander, followed by the grounded answer with its source document.
+
+### Optional: suggested questions (demo mode)
+
+The suggestion chips are driven by the `RAG_QUESTION_SUGGESTIONS` environment variable (a JSON map from vector-database name to question list):
+
+```bash
+export RAG_QUESTION_SUGGESTIONS='{
+  "FantaCo HR & Benefits": ["How many vacation days do I get?"],
+  "FantaCo IT & Tech Support": ["What is the password policy?"]
+}'
+```
+
+On OpenShift these values are set through the Helm chart (see `deploy/helm/rag-values.yaml.example` and the `configmap-suggested-questions` template).
+
+### Turn demo mode off
+
+Unset the variable (`unset RAG_DEMO_MODE`) or start Streamlit without it — the UI then connects to a real Llama Stack server at `LLAMA_STACK_ENDPOINT` (default `http://localhost:8321`).
 
 ## Detailed description
 
@@ -102,6 +131,88 @@ This QuickStart allows users to explore the capabilities of RAG by:
 ### Required user permissions 
 - Regular user permission for default deployment
 - Cluster admin required for *advanced* configurations
+
+
+## Deployment options
+
+I documented every way to run this project in this single README. Pick the option that matches your goal:
+
+| Option | Needs GPU? | Needs OpenShift? | Best for | Where |
+|--------|-----------|------------------|----------|-------|
+| 1. Demo mode (UI only) | No | No | Previewing the UI, sales demos, development | [Quick start](#quick-start-run-the-ui-in-demo-mode) |
+| 2. Local full stack with Podman Compose | Optional | No | End-to-end local testing | [Below](#option-2-local-full-stack-with-podman-compose) |
+| 3. OpenShift with a remote LLM | No | Yes | Fastest real deployment | [Below](#option-3-openshift-with-a-remote-llm-no-gpu) |
+| 4. Full OpenShift install (local models) | Yes | Yes | Production-style deployment | [Deploy section](#deploy) |
+
+### Option 1: Demo mode (UI only)
+
+Covered in the [Quick start](#quick-start-run-the-ui-in-demo-mode) section above: no cluster, GPU or models required, with suggested-question configuration included.
+
+### Option 2: Local full stack with Podman Compose
+
+Runs the complete stack locally in containers: Llama Stack, PostgreSQL + pgvector, the UI and an ingestion pipeline, with either Ollama or a remote model as the LLM.
+
+Prerequisites:
+
+- Podman (or Docker) with Compose support
+- For local inference: [Ollama](https://ollama.com) installed on the host (the Makefile can set it up for you)
+
+Steps:
+
+```bash
+cd deploy/local
+make help          # list all targets
+make setup-ollama  # only for local inference on the host
+make start         # start all RAG stack services
+make status        # verify every service is running
+make logs          # follow logs
+make stop          # when finished
+```
+
+Other supported local paths are described in `docs/local_setup_guide.md` (Linux/Intel Mac), `docs/AppleSiliconReadMe.md` (M-series Macs) and `docs/ollama_setup.md` (Ollama details).
+
+### Option 3: OpenShift with a remote LLM (no GPU)
+
+The fastest real deployment: the UI and Llama Stack run on OpenShift, but inference is delegated to an OpenAI-compatible endpoint you already have (vLLM server, model gateway, hosted API). No model servers are deployed locally, so **no GPU and no Hugging Face token are needed for this path**.
+
+Prerequisites:
+
+- OpenShift cluster 4.18+ with OpenShift AI installed, `oc` CLI logged in
+- An OpenAI-compatible endpoint URL, its API token and the model ID
+
+Run the **Remote LLM Deployment Example** in the [Deploy](#deploy) section below (`LLM=remotellm` with `LLM_URL`, `LLM_API_TOKEN` and `LLM_ID`), then monitor with:
+
+```bash
+oc get pods -n llama-stack-rag            # wait for llamastack pod to be Running
+oc get routes -n llama-stack-rag          # the UI route appears here
+```
+
+### Option 4: Full OpenShift install (local models)
+
+Deploys vLLM model servers via KServe on your own accelerators, exactly as the [Deploy](#deploy) section below describes. Summary of what to expect:
+
+- **Prerequisites:** OpenShift cluster 4.18+ with OpenShift AI, `oc` and `helm` CLIs, 1 GPU/HPU with 24 GB VRAM for the LLM (optional second one for the safety model), a [Hugging Face token](https://huggingface.co/settings/tokens) with access to Meta Llama models
+- **Install:** follow the numbered [Installation Steps](#installation-steps) (hardware configuration, `make list-models`, `make install NAMESPACE=llama-stack-rag LLM=... LLM_TOLERATION=...`)
+- **Timing:** model downloads take **10 to 30 minutes** depending on the number and size of models
+- **Removal:** `helm uninstall rag -n llama-stack-rag`
+
+### Post-deployment: adding knowledge
+
+1. **Upload documents via the UI** — open the *Upload Documents* page, select or create a vector database, and upload PDF/DOCX/TXT/CSV files. Files are embedded and become queryable immediately.
+2. **Bulk ingestion** — the `notebooks/data-ingestion-pipeline.ipynb` notebook and the `ingestion-service/` container walk through the Kubeflow pipeline that pulls documents from an S3 bucket, cleans, chunks and embeds them into pgvector.
+3. **Suggested questions** — set `RAG_QUESTION_SUGGESTIONS` (see the [Quick start](#quick-start-run-the-ui-in-demo-mode)) keyed by your vector-database names, or edit `deploy/helm/rag/templates/configmap-suggested-questions.yaml` for Helm deployments.
+4. **New sample documents** — the three FantaCo PDFs under `notebooks/` (IT Handbook, Sales FAQ, Employee Onboarding Guide) can be uploaded as-is to try the pipeline with realistic content.
+
+### Troubleshooting
+
+| Symptom | Likely cause and fix |
+|---------|----------------------|
+| Predictor pods stuck `0/2` | Model still downloading, or GPU toleration wrong — check `oc logs <predictor-pod>` and your `LLM_TOLERATION` |
+| `llamastack` pod restarts | Model server not reachable yet; it starts only after all predictors are ready |
+| 401/403 from model downloads | Hugging Face token missing or lacks Meta Llama access |
+| UI shows "connection refused" to :8321 | Llama Stack service not up yet — `oc get svc -n llama-stack-rag` and re-check the route |
+| Suggested questions missing | `RAG_QUESTION_SUGGESTIONS` JSON invalid — the UI logs a warning; validate with `echo $RAG_QUESTION_SUGGESTIONS \| jq .` |
+| Demo mode not active | Env var must be set before Streamlit starts; check the yellow "Demo mode" badge in the header |
 
 
 ## Deploy
