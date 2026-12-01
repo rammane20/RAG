@@ -7,7 +7,21 @@
 Use retrieval-augmented generation (RAG) to enhance large language models with specialized data sources for more accurate and context-aware responses.
 
 <!-- omit from toc -->
+## What's changed in this fork
+
+This repository is a customized edition of the [rh-ai-quickstart/RAG](https://github.com/rh-ai-quickstart/RAG) quickstart, rebranded as **FantaCo Assist**:
+
+- **Rebranded UI** — new "FantaCo Assist" theme (indigo palette), branded header and footer on every page, welcome screen, improved greeting, chat input placeholder and default system prompt. All branding lives in one file: `frontend/llama_stack_ui/distribution/ui/modules/branding.py`.
+- **Demo mode** — run the complete UI without a Llama Stack server, GPU or models: `RAG_DEMO_MODE=1` serves canned FantaCo knowledge, simulated streaming answers and three sample document collections. See [DEPLOYMENT.md](DEPLOYMENT.md).
+- **More sample knowledge** — three new FantaCo documents for the knowledge base: `notebooks/it/FantaCo-IT-Handbook.pdf`, `notebooks/sales/FantaCo-Sales-FAQ.pdf` and `notebooks/hr/FantaCo-Employee-Onboarding-Guide.pdf` (their contents match the demo-mode answers, so the demo is grounded in the same material).
+- **Deployment guide** — step-by-step instructions for every target: [DEPLOYMENT.md](DEPLOYMENT.md).
+
+Everything else (architecture, ingestion pipeline, Helm deployment, evaluations, tests) is unchanged from upstream.
+
+<!-- omit from toc -->
 ## Table of Contents
+- [What's changed in this fork](#whats-changed-in-this-fork)
+- [Quick start: run the UI in demo mode](#quick-start-run-the-ui-in-demo-mode)
 - [Detailed description](#detailed-description)
   - [Architecture diagrams](#architecture-diagrams)
 - [Requirements](#requirements)
@@ -21,6 +35,19 @@ Use retrieval-augmented generation (RAG) to enhance large language models with s
   - [Local Deployment](#local-deployment)
 - [Tags](#tags)
 
+
+## Quick start: run the UI in demo mode
+
+No cluster, GPU or models required — the UI runs against a stubbed backend with canned FantaCo knowledge:
+
+```bash
+cd frontend
+pip install streamlit pandas "llama-stack-client==0.6.0" requests streamlit-option-menu python-docx openpyxl
+export RAG_DEMO_MODE=1
+streamlit run llama_stack_ui/distribution/ui/app.py --server.port 8501
+```
+
+Open http://localhost:8501, pick a **Document Collection** in the sidebar (three demo collections are preloaded) and ask a suggested question, for example *"How many vacation days do I get?"*. Full options, including suggested-question configuration, are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Detailed description
 
@@ -46,7 +73,7 @@ This QuickStart allows users to explore the capabilities of RAG by:
 |-----------------|------------|---------------------|
 | **Orchestration** | OpenShift AI | Container orchestration and GPU acceleration |
 | **Framework** | LLaMA Stack | Standardizes core building blocks and simplifies AI application development |
-| **UI Layer** | Streamlit | User-friendly chatbot interface for chat-based interaction |
+| **UI Layer** | Streamlit | "FantaCo Assist" branded chatbot interface for chat-based interaction |
 | **LLM** | Llama-3.2-3B-Instruct | Generates contextual responses based on retrieved documents |
 | **Safety** | Safety Guardrail | Blocks harmful requests and responses for secure AI interactions |
 | **Integration** | MCP Servers | Model Context Protocol servers for enhanced functionality |
