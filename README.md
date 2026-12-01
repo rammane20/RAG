@@ -1,14 +1,3 @@
-<!-- omit from toc -->
-# Centralize company knowledge with an Enterprise RAG Chatbot
-
-[![GitHub release](https://img.shields.io/github/v/release/rh-ai-quickstart/RAG)](https://github.com/rh-ai-quickstart/RAG/releases)
-[![Quay.io](https://img.shields.io/badge/quay.io-llamastack--dist--ui-blue)](https://quay.io/repository/rh-ai-quickstart/llamastack-dist-ui)
-
-> **Created by [Rammane](https://github.com/rammane20) — my first end-to-end AI project.**
-
-Use retrieval-augmented generation (RAG) to enhance large language models with specialized data sources for more accurate and context-aware responses.
-
-<!-- omit from toc -->
 ## About this project
 
 I built this project as my first complete AI application: an enterprise RAG chatbot called **FantaCo Assist** that connects employees to internal HR, IT, sales and procurement documentation through a single chat interface. I designed the product identity and the user experience myself, and I wrote the deployment documentation included in this README.
