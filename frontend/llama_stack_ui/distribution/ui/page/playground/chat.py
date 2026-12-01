@@ -15,6 +15,15 @@ from dataclasses import dataclass
 import streamlit as st
 
 from llama_stack_ui.distribution.ui.modules.api import llama_stack_api
+from llama_stack_ui.distribution.ui.modules.branding import (
+    CHAT_INPUT_PLACEHOLDER,
+    DEFAULT_SYSTEM_PROMPT,
+    GREETING_MESSAGE,
+    render_brand_header,
+    render_brand_footer,
+    render_sidebar_brand_footer,
+    render_welcome_screen,
+)
 from llama_stack_ui.distribution.ui.modules.utils import (
     get_suggestions_for_databases,
     get_vector_db_name,
@@ -69,7 +78,7 @@ def render_history():
     """Renders the chat history from the session state."""
     # Initialize messages in the session state if not present
     if 'messages' not in st.session_state:
-        st.session_state.messages = [{"role": "assistant", "content": "How can I help you?"}]
+        st.session_state.messages = [{"role": "assistant", "content": GREETING_MESSAGE}]
 
     for msg in st.session_state.messages:
         render_message(msg)
@@ -332,7 +341,7 @@ def render_sidebar_configuration(model_list, builtin_tools_list, mcp_tools_list,
 
     # System Prompt
     st.subheader("System Prompt")
-    default_prompt = "You are a helpful AI assistant."
+    default_prompt = DEFAULT_SYSTEM_PROMPT
     system_prompt = st.text_area(
         "System Prompt", value=default_prompt, on_change=reset_agent, height=100
     )
@@ -340,6 +349,8 @@ def render_sidebar_configuration(model_list, builtin_tools_list, mcp_tools_list,
     if st.button("Clear Chat & Reset Config", use_container_width=True):
         reset_agent()
         st.rerun()
+
+    render_sidebar_brand_footer()
 
     return {
         'model': model,
@@ -405,7 +416,7 @@ def initialize_session_state():
         st.session_state["messages"] = [
             {
                 "role": "assistant",
-                "content": "How can I help you?",
+                "content": GREETING_MESSAGE,
                 "stop_reason": "end_of_turn",
             }
         ]
@@ -652,6 +663,7 @@ def process_prompt(prompt, config):
 
 def tool_chat_page():
     """Main chat page with RAG support in Direct and Agent-based modes."""
+    render_brand_header()
     st.title("💬 Chat")
 
     # Fetch models, tools, and shields
@@ -689,6 +701,11 @@ def tool_chat_page():
     # Display chat history
     render_history()
 
+    # Branded welcome card until the first real message is sent
+    if len(st.session_state.messages) == 1:
+        render_welcome_screen()
+        st.markdown("---")
+
     # Display suggested questions
     display_suggested_questions(chat_config.selected_vector_dbs)
 
@@ -699,8 +716,10 @@ def tool_chat_page():
         process_prompt(prompt, chat_config)
 
     # Handle manual chat input
-    if prompt := st.chat_input(placeholder="Ask a question..."):
+    if prompt := st.chat_input(placeholder=CHAT_INPUT_PLACEHOLDER):
         process_prompt(prompt, chat_config)
+
+    render_brand_footer()
 
 
 tool_chat_page()

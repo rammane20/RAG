@@ -10,6 +10,7 @@ Inspect page: allows browsing and viewing details of Llama Stack resources.
 from streamlit_option_menu import option_menu
 import streamlit as st
 
+from llama_stack_ui.distribution.ui.modules.branding import render_brand_header
 from llama_stack_ui.distribution.ui.page.distribution.models import models
 from llama_stack_ui.distribution.ui.page.distribution.shields import shields
 from llama_stack_ui.distribution.ui.page.distribution.providers import providers
@@ -19,6 +20,7 @@ def inspect_page():
     """
     Display a horizontal menu to select a resource and show its details.
     """
+    render_brand_header()
     st.header("🔍 Inspect")
     options = [
         "API Providers",

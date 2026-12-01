@@ -11,6 +11,7 @@ import traceback
 import streamlit as st
 
 from llama_stack_ui.distribution.ui.modules.api import llama_stack_api
+from llama_stack_ui.distribution.ui.modules.branding import render_brand_header
 from llama_stack_ui.distribution.ui.modules.local_extractors import (
     LOCAL_SUPPORTED_EXTENSIONS,
     PROVIDER_SUPPORTED_EXTENSIONS,
@@ -93,6 +94,7 @@ def _sync_vector_db_selection(dropdown_options, vdb_list):
 
 def upload_page():
     """Page to upload documents and manage vector databases for RAG."""
+    render_brand_header()
     st.title("📄 Upload Documents")
 
     _init_upload_page_session_state()

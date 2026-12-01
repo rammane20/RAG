@@ -1,0 +1,17 @@
+# Streamlit theme for the FantaCo Assist branded UI.
+# Colors are kept in sync with modules/branding.py (PRIMARY_COLOR).
+# Streamlit loads this file from the working directory of the
+# `streamlit run` process (frontend/ locally, /app inside the container).
+
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F7F8FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E2130"
+font = "sans serif"
+
+[server]
+headless = true
+[browser]
+gatherUsageStats = false
