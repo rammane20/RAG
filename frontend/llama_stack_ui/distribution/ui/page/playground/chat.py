@@ -20,7 +20,6 @@ from llama_stack_ui.distribution.ui.modules.branding import (
     DEFAULT_SYSTEM_PROMPT,
     GREETING_MESSAGE,
     render_brand_header,
-    render_brand_footer,
     render_sidebar_brand_footer,
     render_welcome_screen,
 )
@@ -718,8 +717,6 @@ def tool_chat_page():
     # Handle manual chat input
     if prompt := st.chat_input(placeholder=CHAT_INPUT_PLACEHOLDER):
         process_prompt(prompt, chat_config)
-
-    render_brand_footer()
 
 
 tool_chat_page()
