@@ -402,7 +402,7 @@ When prompted, enter your **[Hugging Face Token](https://huggingface.co/settings
 
 Note: This process may take 10 to 30 minutes depending on the number and size of models to be downloaded.
 
-- Note: Developers can also use a remote LLM via the helm chart (see [Remote LLM Deployment](#remote-llm-deployment-example)) or by modifying the `rag-values.yaml` file directly:
+- Note: Developers can also use a remote LLM via the helm chart (see [Remote LLM Deployment Example](#installation-steps) above) or by modifying the `rag-values.yaml` file directly:
 
 ```yaml
   global:
