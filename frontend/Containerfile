@@ -1,0 +1,31 @@
+# More info on playground configuration can be found here:
+# https://llama-stack.readthedocs.io/en/latest/playground
+
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install only runtime dependencies at build time.
+ENV PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Copy dependency metadata first for better layer caching.
+COPY pyproject.toml ./
+
+# Install dependencies into system site-packages during build.
+RUN pip install --no-cache-dir uv && \
+    uv pip install --system -r pyproject.toml && \
+    pip uninstall -y uv && \
+    rm -rf /root/.cache/uv /root/.cache/pip
+
+# Copy the rest of the application source.
+COPY . /app/
+
+# Ensure all app files have proper ownership and permissions for non-root users
+RUN chown -R 1001:0 /app && \
+    chmod -R g+rwX /app
+
+EXPOSE 8501
+
+ENTRYPOINT ["python", "-m", "streamlit", "run", "/app/llama_stack_ui/distribution/ui/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
