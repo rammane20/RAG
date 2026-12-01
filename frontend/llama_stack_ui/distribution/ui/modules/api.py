@@ -9,8 +9,22 @@ from typing import Optional
 
 from llama_stack_client import LlamaStackClient
 
+
+def demo_mode_enabled() -> bool:
+    """Return True when the UI should run against the stubbed demo backend."""
+    return os.environ.get("RAG_DEMO_MODE", "").strip().lower() in ("1", "true", "yes", "on")
+
+
 class LlamaStackApi:
     def __init__(self):
+        self.demo_mode = demo_mode_enabled()
+        if self.demo_mode:
+            # No server needed: use the canned in-memory backend (see demo_client.py)
+            from llama_stack_ui.distribution.ui.modules.demo_client import DemoClient
+
+            self.client = DemoClient()
+            return
+
         # Timeout of 600 seconds (10 minutes) for large document uploads
         # Default is 60 seconds which is too short for large PDFs
         timeout = float(os.environ.get("LLAMA_STACK_TIMEOUT", "600"))
