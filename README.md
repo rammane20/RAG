@@ -4,8 +4,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/rh-ai-quickstart/RAG)](https://github.com/rh-ai-quickstart/RAG/releases)
 [![Quay.io](https://img.shields.io/badge/quay.io-llamastack--dist--ui-blue)](https://quay.io/repository/rh-ai-quickstart/llamastack-dist-ui)
 
-> **Created by [Your Name](https://github.com/your-username) — my first end-to-end AI project.**
-> <!-- Replace "Your Name" and "your-username" with your own name and GitHub username -->
+> **Created by [Rammane](https://github.com/rammane20) — my first end-to-end AI project.**
 
 Use retrieval-augmented generation (RAG) to enhance large language models with specialized data sources for more accurate and context-aware responses.
 
@@ -16,7 +15,7 @@ I built this project as my first complete AI application: an enterprise RAG chat
 
 What I created for this project:
 
-- **Minimalist UI redesign** — my own "FantaCo Assist" design system: a white canvas, hairline borders, one near-black accent, a typographic welcome hero, compact headings and zero icon clutter. Branded header and footer on every page, improved greeting, chat input placeholder and default system prompt. All branding and design tokens live in one file I wrote: `frontend/llama_stack_ui/distribution/ui/modules/branding.py`, with the Streamlit theme tokens in `frontend/.streamlit/config.toml`.
+- **Minimalist UI redesign** — my own "FantaCo Assist" design system, inspired by clean minimal landing-page layouts: a white canvas, a soft `#F5F7FA` welcome hero with a green highlighted headline, one green accent (`#4CAF4F`) on buttons and links, near-black headings, gray body text, hairline borders, rounded feature cards, a dark footer strip and zero icon clutter. Branded header and footer on every page, improved greeting, chat input placeholder and default system prompt. All branding and design tokens live in one file I wrote: `frontend/llama_stack_ui/distribution/ui/modules/branding.py`, with the Streamlit theme tokens in `frontend/.streamlit/config.toml`.
 - **Demo mode** — I added a stubbed backend so the complete UI runs without a Llama Stack server, GPU or models: `RAG_DEMO_MODE=1` serves canned FantaCo knowledge, simulated streaming answers and three sample document collections. See the [Quick start](#quick-start-run-the-ui-in-demo-mode) below.
 - **More sample knowledge** — three new FantaCo documents I authored for the knowledge base: `notebooks/it/FantaCo-IT-Handbook.pdf`, `notebooks/sales/FantaCo-Sales-FAQ.pdf` and `notebooks/hr/FantaCo-Employee-Onboarding-Guide.pdf` (their contents match the demo-mode answers, so the demo is grounded in the same material).
 - **Deployment guide** — I documented every way to run this project (demo mode, local containers, OpenShift with a remote LLM, full OpenShift install) directly in this README, under [Deployment options](#deployment-options).

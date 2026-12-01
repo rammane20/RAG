@@ -1,36 +1,37 @@
-# Streamlit theme — minimalist monochrome for the FantaCo Assist UI.
-# White canvas, hairline borders, a single near-black accent.
-# Colors are kept in sync with modules/branding.py (PRIMARY_COLOR).
+# Streamlit theme — minimal landing-page look for the FantaCo Assist UI.
+# White canvas, soft #F5F7FA band, a single green accent (#4CAF4F),
+# near-black headings, gray secondary text, hairline widget borders.
+# Colors are kept in sync with modules/branding.py (ACCENT_COLOR).
 # Streamlit loads this file from the working directory of the
 # `streamlit run` process (frontend/ locally, /app inside the container).
 
 [theme]
 base = "light"
-# One accent: near-black. Buttons, sliders, links, active states.
-primaryColor = "#18181B"
+# One accent: green. Buttons, sliders, links, active states.
+primaryColor = "#4CAF4F"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#FAFAFA"
-textColor = "#18181B"
+secondaryBackgroundColor = "#F5F7FA"
+textColor = "#18191F"
 font = "sans serif"
 
 # Crisp geometry: small radii, hairline widget borders.
 baseRadius = "small"
 buttonRadius = "small"
-borderColor = "#E4E4E7"
+borderColor = "#E5E7EB"
 
 # Quiet secondary text and surfaces.
-grayTextColor = "#52525B"
-grayBackgroundColor = "#F4F4F5"
-linkColor = "#18181B"
+grayTextColor = "#717171"
+grayBackgroundColor = "#F5F7FA"
+linkColor = "#3E9142"
 
 # Compact, calm headings (h1..h6) at medium weight.
 headingFontSizes = ["1.5rem", "1.2rem", "1.0rem", "0.95rem", "0.9rem", "0.85rem"]
 headingFontWeights = [700, 600, 600, 600, 600, 600]
 
 [theme.sidebar]
-backgroundColor = "#FAFAFA"
-secondaryBackgroundColor = "#FFFFFF"
-borderColor = "#E4E4E7"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7FA"
+borderColor = "#E5E7EB"
 
 [server]
 headless = true
