@@ -168,76 +168,76 @@ _TOPIC_ANSWERS = {
         "10 public holidays. Up to **5 unused days** can be carried over into Q1 of the "
         "next year. Submit requests in **Workday at least 2 weeks in advance** and wait "
         "for manager approval before booking travel.\n\n"
-        "📄 Source: `FantaCo-Fabulous-HR-Benefits.pdf` (Vacation & Time Off Policy)"
+        "Source: `FantaCo-Fabulous-HR-Benefits.pdf` (Vacation & Time Off Policy)"
     ),
     "parental": (
         "The **FantaCo HR & Benefits** documents state: birth mothers receive **16 weeks "
         "of paid parental leave**; non-birth and adoptive parents receive **8 weeks of "
         "paid leave**, usable any time within 12 months of birth or placement. This runs "
         "on top of statutory entitlements.\n\n"
-        "📄 Source: `FantaCo-Fabulous-HR-Benefits.pdf` (Parental Leave)"
+        "Source: `FantaCo-Fabulous-HR-Benefits.pdf` (Parental Leave)"
     ),
     "benefits": (
         "From the **FantaCo HR & Benefits** documents: new hires have **30 days from "
         "their start date** to enroll in medical, dental and vision plans in the "
         "**BenefitsPortal**. FantaCo covers **80% of the employee premium** and 60% for "
         "dependents. Changes outside Open Enrollment need a qualifying life event.\n\n"
-        "📄 Source: `FantaCo-Fabulous-HR-Benefits.pdf` (Benefits Enrollment)"
+        "Source: `FantaCo-Fabulous-HR-Benefits.pdf` (Benefits Enrollment)"
     ),
     "onboarding": (
         "The **Employee Onboarding Guide** lays out your first week: collect your badge "
         "at reception on day one, complete security awareness training, meet your "
         "assigned **onboarding buddy**, and agree a **30-60-90 day plan** with your "
         "manager before the end of week one.\n\n"
-        "📄 Source: `FantaCo-Employee-Onboarding-Guide.pdf` (Week 1 Checklist)"
+        "Source: `FantaCo-Employee-Onboarding-Guide.pdf` (Week 1 Checklist)"
     ),
     "vpn": (
         "Per the **FantaCo IT Handbook**: install the **GlobalSecure** client from the "
         "Company Portal, sign in with your FantaCo account and approve the **MFA push**. "
         "VPN is required for internal HR and finance systems when working remotely. "
         "Connection issues go to the Service Desk (**ext. 4357**).\n\n"
-        "📄 Source: `FantaCo-IT-Handbook.pdf` (VPN Access)"
+        "Source: `FantaCo-IT-Handbook.pdf` (VPN Access)"
     ),
     "password": (
         "The **FantaCo IT Handbook** password policy: at least **14 characters** with "
         "letters, digits and a symbol, rotated **every 90 days**, and no reuse of your "
         "last **5 passwords**. Passwords are managed in the Identity Portal and **MFA is "
         "mandatory** on all company accounts.\n\n"
-        "📄 Source: `FantaCo-IT-Handbook.pdf` (Password Policy)"
+        "Source: `FantaCo-IT-Handbook.pdf` (Password Policy)"
     ),
     "software": (
         "Per the **FantaCo IT Handbook**: standard software (browsers, office suite, "
         "video conferencing) is preinstalled on the **TechGear Pro** laptop. For "
         "non-standard software, open a ticket in **ServiceHub** with a business "
         "justification — IT Security reviews within **3 business days**.\n\n"
-        "📄 Source: `FantaCo-IT-Handbook.pdf` (Software Requests)"
+        "Source: `FantaCo-IT-Handbook.pdf` (Software Requests)"
     ),
     "cloudsync": (
         "The CloudSync troubleshooting guide documents this exact issue: sync fails for "
         "large Camtasia files **over 2 GB**. Enable **chunked sync** (CloudSync settings "
         "→ Advanced → Sync → *Chunk large files*) or split the recording before "
         "uploading. Files over **10 GB** must be shared via **FileShare** links.\n\n"
-        "📄 Source: `FantaCo-CloudSync-Failing-to-Sync-Large-Camtasia-Files.pdf`"
+        "Source: `FantaCo-CloudSync-Failing-to-Sync-Large-Camtasia-Files.pdf`"
     ),
     "discount": (
         "From the **FantaCo Sales FAQ**: account executives can approve discounts up to "
         "**10%**; **10–20%** requires regional director sign-off in CRM; **above 20%** "
         "requires VP of Sales **plus Finance** approval before a quote is sent.\n\n"
-        "📄 Source: `FantaCo-Sales-FAQ.pdf` (Discount Approval)"
+        "Source: `FantaCo-Sales-FAQ.pdf` (Discount Approval)"
     ),
     "pricing": (
         "The **FantaCo Sales FAQ** lists three pricing tiers: **Starter** "
         "($49/user/month), **Business** ($89/user/month) and **Enterprise** (custom, "
         "minimum 100 users, annual contract). Volume discounts start automatically at "
         "**25 seats**.\n\n"
-        "📄 Source: `FantaCo-Sales-FAQ.pdf` (Pricing Tiers)"
+        "Source: `FantaCo-Sales-FAQ.pdf` (Pricing Tiers)"
     ),
     "procurement": (
         "Per the **FantaCo Procurement Manual**: every purchase starts as a request in "
         "**ProcureNow**. POs under **$5,000** need manager approval, **$5,000–$25,000** "
         "the department head, and **above $25,000** the CFO. Use preferred vendors from "
         "the vendor catalog; new vendors need onboarding and a W-9.\n\n"
-        "📄 Source: `FantaCo-Procurement.pdf` (Purchase Orders)"
+        "Source: `FantaCo-Procurement.pdf` (Purchase Orders)"
     ),
 }
 

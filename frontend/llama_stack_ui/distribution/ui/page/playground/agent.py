@@ -100,11 +100,11 @@ def handle_agent_file_search_chunk(state, selected_vector_dbs):
     if selected_vector_dbs:
         db_label = "vector store" if len(selected_vector_dbs) == 1 else "vector stores"
         status_msg = (
-            f"🛠 :grey[_Using file_search tool with {db_label}: "
+            f":grey[_Using file_search tool with {db_label}: "
             f"{', '.join(selected_vector_dbs)}_]"
         )
     else:
-        status_msg = "🛠 :grey[_Using file_search tool..._]"
+        status_msg = ":grey[_Using file_search tool..._]"
 
     state.tool_status = status_msg
     with state.containers.tool_status:
@@ -116,7 +116,7 @@ def handle_agent_web_search_chunk(state):
     if state.tool_used:
         return
 
-    status_msg = "🛠 :grey[_Using web_search tool..._]"
+    status_msg = ":grey[_Using web_search tool..._]"
     state.tool_status = status_msg
     with state.containers.tool_status:
         st.markdown(status_msg)
@@ -143,12 +143,12 @@ def handle_agent_output_item_done(chunk, state):
         if hasattr(item, 'output') and item.output:
             tool_name = getattr(item, 'name', 'function')
             state.tool_results.append({
-                'title': f'🔧 Tool Output: {tool_name}',
+                'title': f'Tool Output: {tool_name}',
                 'type': 'code',
                 'content': str(item.output)
             })
             with state.containers.tool_results:
-                with st.expander(f"🔧 Tool Output: {tool_name}", expanded=False):
+                with st.expander(f"Tool Output: {tool_name}", expanded=False):
                     st.code(str(item.output))
 
     elif item_type == "mcp_call":
@@ -156,12 +156,12 @@ def handle_agent_output_item_done(chunk, state):
         if hasattr(item, 'output') and item.output:
             tool_name = getattr(item, 'name', 'mcp')
             state.tool_results.append({
-                'title': f'🔧 MCP Tool Output: {tool_name}',
+                'title': f'MCP Tool Output: {tool_name}',
                 'type': 'code',
                 'content': str(item.output)
             })
             with state.containers.tool_results:
-                with st.expander(f"🔧 MCP Tool Output: {tool_name}", expanded=False):
+                with st.expander(f"MCP Tool Output: {tool_name}", expanded=False):
                     st.code(str(item.output))
 
     elif item_type and item_type.endswith("_call"):
@@ -169,22 +169,22 @@ def handle_agent_output_item_done(chunk, state):
         if hasattr(item, 'results') and item.results:
             formatted_name = item_type.replace("_", " ").title()
             state.tool_results.append({
-                'title': f'🔧 {formatted_name} Results',
+                'title': f'{formatted_name} Results',
                 'type': 'json',
                 'content': item.results
             })
             with state.containers.tool_results:
-                with st.expander(f"🔧 {formatted_name} Results", expanded=False):
+                with st.expander(f"{formatted_name} Results", expanded=False):
                     st.json(item.results)
         elif hasattr(item, 'output') and item.output:
             formatted_name = item_type.replace("_", " ").title()
             state.tool_results.append({
-                'title': f'🔧 {formatted_name} Output',
+                'title': f'{formatted_name} Output',
                 'type': 'json',
                 'content': item.output
             })
             with state.containers.tool_results:
-                with st.expander(f"🔧 {formatted_name} Output", expanded=False):
+                with st.expander(f"{formatted_name} Output", expanded=False):
                     st.json(item.output)
 
 
@@ -203,7 +203,7 @@ def handle_chunk_error(chunk):
     elif hasattr(chunk, 'error_message'):
         error_msg = chunk.error_message
 
-    error_display = f"❌ Error: {error_msg}"
+    error_display = f"Error: {error_msg}"
     if error_code:
         error_display += f" (Code: {error_code})"
 
@@ -247,7 +247,7 @@ def search_vector_stores_fallback(prompt, selected_vector_dbs, state):
 
     db_label = "vector store" if len(selected_vdb_objects) == 1 else "vector stores"
     status_msg = (
-        f"🛠 :grey[_Using file_search tool with {db_label}: "
+        f":grey[_Using file_search tool with {db_label}: "
         f"{', '.join(selected_vector_dbs)}_]"
     )
     state.tool_status = status_msg
@@ -298,12 +298,12 @@ def search_vector_stores_fallback(prompt, selected_vector_dbs, state):
 
         if display_results:
             state.tool_results.append({
-                'title': f"📄 File Search Results from '{vdb_name}'",
+                'title': f"File Search Results from '{vdb_name}'",
                 'type': 'json',
                 'content': display_results
             })
             with state.containers.tool_results:
-                with st.expander(f"📄 File Search Results from '{vdb_name}'", expanded=False):
+                with st.expander(f"File Search Results from '{vdb_name}'", expanded=False):
                     st.json(display_results)
 
 
@@ -379,7 +379,7 @@ def save_agent_response_to_session(state):
     if state.guardrail_blocked:
         response_dict = {
             "role": "assistant",
-            "content": f"🛡️ {state.guardrail_blocked}",
+            "content": f"{state.guardrail_blocked}",
             "guardrail_blocked": state.guardrail_blocked,
             "stop_reason": "end_of_message",
         }
@@ -420,14 +420,14 @@ def agent_process_prompt(prompt, state, config):
     # Run input guardrails before calling the API
     if input_shields:
         guardrail_status = state.containers.tool_status.empty()
-        guardrail_status.markdown("🛡️ :grey[_Running input guardrail check..._]")
+        guardrail_status.markdown(":grey[_Running input guardrail check..._]")
         is_blocked, violation_msg, blocked_shield = run_input_shields(
             llama_stack_api.client, input_shields, prompt
         )
         if is_blocked:
             guardrail_status.empty()
             blocked_msg = f"**Input Guardrail Triggered** (`{blocked_shield}`): {violation_msg}"
-            st.warning(blocked_msg, icon="🛡️")
+            st.warning(blocked_msg)
             state.guardrail_blocked = blocked_msg
             state.full_response = ""
             save_agent_response_to_session(state)
@@ -463,7 +463,7 @@ def agent_process_prompt(prompt, state, config):
     try:
         response = llama_stack_api.client.responses.create(**request_kwargs)
     except Exception as e:  # pylint: disable=broad-exception-caught
-        st.error(f"❌ Error: {str(e)}")
+        st.error(f"Error: {str(e)}")
         logger.error("Agent mode create() error: %s", e)
         return
 
@@ -473,7 +473,7 @@ def agent_process_prompt(prompt, state, config):
     # Run output guardrails after response is fully streamed but before search results
     if output_shields and state.full_response:
         guardrail_status = state.containers.tool_status.empty()
-        guardrail_status.markdown("🛡️ :grey[_Running output guardrail check..._]")
+        guardrail_status.markdown(":grey[_Running output guardrail check..._]")
         is_blocked, violation_msg, blocked_shield = run_output_shields(
             llama_stack_api.client, output_shields, prompt, state.full_response
         )
@@ -482,7 +482,7 @@ def agent_process_prompt(prompt, state, config):
             blocked_msg = f"**Output Guardrail Triggered** (`{blocked_shield}`): {violation_msg}"
             state.containers.clear_tools()
             state.containers.message.empty()
-            st.warning(blocked_msg, icon="🛡️")
+            st.warning(blocked_msg)
             state.guardrail_blocked = blocked_msg
             state.full_response = ""
             state.tool_results = []

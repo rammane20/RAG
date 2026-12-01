@@ -52,7 +52,7 @@ def render_message(msg):
     """Render a single message in chat history."""
     with st.chat_message(msg['role']):
         if msg.get('guardrail_blocked'):
-            st.warning(msg['guardrail_blocked'], icon="🛡️")
+            st.warning(msg['guardrail_blocked'])
             return
 
         # Display tool status if present
@@ -65,7 +65,7 @@ def render_message(msg):
 
         # Display reasoning if present (right before the answer)
         if msg.get('reasoning'):
-            with st.expander("🧠 Reasoning", expanded=False):
+            with st.expander("Reasoning", expanded=False):
                 st.markdown(msg['reasoning'])
 
         # Display the final answer
@@ -74,12 +74,18 @@ def render_message(msg):
 
 
 def render_history():
-    """Renders the chat history from the session state."""
+    """Renders the chat history from the session state.
+
+    The greeting message is skipped: the minimalist welcome hero on the
+    chat page already introduces the assistant before the first message.
+    """
     # Initialize messages in the session state if not present
     if 'messages' not in st.session_state:
         st.session_state.messages = [{"role": "assistant", "content": GREETING_MESSAGE}]
 
     for msg in st.session_state.messages:
+        if msg.get('content') == GREETING_MESSAGE:
+            continue
         render_message(msg)
 
 
@@ -176,10 +182,10 @@ def render_toolgroup_selection(builtin_tools_list, mcp_tools_list, selected_vect
     logger.debug("Grouped tools summary: %s", grouped_tools)
 
     if total_tools > 0:
-        st.markdown(f"Active Tools: 🛠 {total_tools}")
+        st.markdown(f"Active tools: {total_tools}")
 
         for group_id, tools in grouped_tools.items():
-            with st.expander(f"🔧 Tools from `{group_id}`"):
+            with st.expander(f"Tools from `{group_id}`"):
                 for idx, tool in enumerate(tools, start=1):
                     st.markdown(f"{idx}. `{tool.split(':')[-1]}`")
 
@@ -540,7 +546,7 @@ class ResponseState:
         # Create reasoning expander on first delta
         if not self.has_reasoning:
             with self.containers.reasoning.container():
-                reasoning_expander = st.expander("🧠 Reasoning", expanded=True)
+                reasoning_expander = st.expander("Reasoning", expanded=True)
                 self.reasoning_placeholder = reasoning_expander.empty()
 
         # Update reasoning text with cursor
@@ -623,7 +629,7 @@ def display_suggested_questions(selected_vector_dbs):
     if not suggestions:
         return
 
-    st.markdown("### 💡 Suggested Questions")
+    st.caption("Suggested questions")
 
     # Determine how many questions to show
     num_to_show = (
@@ -634,7 +640,6 @@ def display_suggested_questions(selected_vector_dbs):
     # Display questions and controls
     render_question_grid(suggestions, num_to_show)
     render_show_more_button(suggestions)
-    st.markdown("---")
 
 
 # ============================================================================
@@ -663,7 +668,7 @@ def process_prompt(prompt, config):
 def tool_chat_page():
     """Main chat page with RAG support in Direct and Agent-based modes."""
     render_brand_header()
-    st.title("💬 Chat")
+    st.title("Chat")
 
     # Fetch models, tools, and shields
     model_list, builtin_tools_list, mcp_tools_list, shields_list = fetch_models_and_tools()
@@ -700,10 +705,9 @@ def tool_chat_page():
     # Display chat history
     render_history()
 
-    # Branded welcome card until the first real message is sent
+    # Typographic welcome hero until the first real message is sent
     if len(st.session_state.messages) == 1:
         render_welcome_screen()
-        st.markdown("---")
 
     # Display suggested questions
     display_suggested_questions(chat_config.selected_vector_dbs)

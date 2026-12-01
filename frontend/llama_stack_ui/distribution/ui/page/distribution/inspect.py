@@ -21,7 +21,7 @@ def inspect_page():
     Display a horizontal menu to select a resource and show its details.
     """
     render_brand_header()
-    st.header("🔍 Inspect")
+    st.header("Inspect")
     options = [
         "API Providers",
         "Models",

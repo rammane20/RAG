@@ -16,7 +16,7 @@ I built this project as my first complete AI application: an enterprise RAG chat
 
 What I created for this project:
 
-- **Rebranded UI** — my own "FantaCo Assist" theme (indigo palette), branded header and footer on every page, welcome screen, improved greeting, chat input placeholder and default system prompt. All branding lives in one file I wrote: `frontend/llama_stack_ui/distribution/ui/modules/branding.py`.
+- **Minimalist UI redesign** — my own "FantaCo Assist" design system: a white canvas, hairline borders, one near-black accent, a typographic welcome hero, compact headings and zero icon clutter. Branded header and footer on every page, improved greeting, chat input placeholder and default system prompt. All branding and design tokens live in one file I wrote: `frontend/llama_stack_ui/distribution/ui/modules/branding.py`, with the Streamlit theme tokens in `frontend/.streamlit/config.toml`.
 - **Demo mode** — I added a stubbed backend so the complete UI runs without a Llama Stack server, GPU or models: `RAG_DEMO_MODE=1` serves canned FantaCo knowledge, simulated streaming answers and three sample document collections. See the [Quick start](#quick-start-run-the-ui-in-demo-mode) below.
 - **More sample knowledge** — three new FantaCo documents I authored for the knowledge base: `notebooks/it/FantaCo-IT-Handbook.pdf`, `notebooks/sales/FantaCo-Sales-FAQ.pdf` and `notebooks/hr/FantaCo-Employee-Onboarding-Guide.pdf` (their contents match the demo-mode answers, so the demo is grounded in the same material).
 - **Deployment guide** — I documented every way to run this project (demo mode, local containers, OpenShift with a remote LLM, full OpenShift install) directly in this README, under [Deployment options](#deployment-options).

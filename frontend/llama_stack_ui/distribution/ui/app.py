@@ -9,7 +9,7 @@ import streamlit as st
 
 from llama_stack_ui.distribution.ui.modules.branding import (
     BRAND_NAME,
-    BRAND_ICON,
+    inject_minimal_css,
     render_brand_footer,
 )
 
@@ -20,25 +20,27 @@ def main():
         level=logging.DEBUG,
         format='[%(levelname)s] %(name)s: %(message)s'
     )
-    # Branded browser tab title and favicon
+    # Branded browser tab title (minimalist: no emoji favicon)
     st.set_page_config(
         page_title=f"{BRAND_NAME} — Enterprise RAG Assistant",
-        page_icon=BRAND_ICON,
         layout="wide",
         initial_sidebar_state="expanded",
     )
 
-    # Define available pages: path and icon
+    # Global minimalist chrome (hides default Streamlit header, hairline rules)
+    inject_minimal_css()
+
+    # Define available pages (minimal navigation: text only, no icons)
     pages = {
-        "Chat": ("page/playground/chat.py", "💬"),
-        "Upload Documents": ("page/upload/upload.py", "📄"),
-        "Inspect": ("page/distribution/inspect.py", "🔍"),
+        "Chat": "page/playground/chat.py",
+        "Upload documents": "page/upload/upload.py",
+        "Inspect": "page/distribution/inspect.py",
     }
 
     # Build navigation items dynamically
     nav_items = [
-        st.Page(path, title=name, icon=icon, default=name == "Chat")
-        for name, (path, icon) in pages.items()
+        st.Page(path, title=name, default=name == "Chat")
+        for name, path in pages.items()
     ]
     # Render navigation, grouped under the brand name
     pg = st.navigation({BRAND_NAME: nav_items}, expanded=False)

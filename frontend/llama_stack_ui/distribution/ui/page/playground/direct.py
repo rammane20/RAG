@@ -56,7 +56,7 @@ def search_vector_store_direct(prompt, vector_db_id, vector_db_name, top_k, stat
 
     # Show search status
     with state.containers.tool_status:
-        st.markdown(f"🛠 :grey[_Searching vector store: {vector_db_name}_]")
+        st.markdown(f":grey[_Searching vector store: {vector_db_name}_]")
 
     logger.debug("Searching vector store %s with query: %s", vector_db_id, prompt)
 
@@ -91,12 +91,12 @@ def search_vector_store_direct(prompt, vector_db_id, vector_db_name, top_k, stat
                 display_results.append({"source": source, "text": text_content})
 
         state.tool_results.append({
-            'title': f"📄 File Search Results from '{vector_db_name}'",
+            'title': f"File Search Results from '{vector_db_name}'",
             'type': 'json',
             'content': display_results
         })
         with state.containers.tool_results:
-            with st.expander(f"📄 File Search Results from '{vector_db_name}'", expanded=False):
+            with st.expander(f"File Search Results from '{vector_db_name}'", expanded=False):
                 st.json(display_results)
 
         logger.debug("Built context with %s documents", len(context_parts))
@@ -158,7 +158,7 @@ def save_direct_response_to_session(state, all_search_results):
     if state.guardrail_blocked:
         response_dict = {
             "role": "assistant",
-            "content": f"🛡️ {state.guardrail_blocked}",
+            "content": f"{state.guardrail_blocked}",
             "guardrail_blocked": state.guardrail_blocked,
             "stop_reason": "end_of_message",
         }
@@ -183,14 +183,14 @@ def save_direct_response_to_session(state, all_search_results):
         db_names = [name for name, _ in all_search_results]
         response_dict["tool_results"] = [
             {
-                'title': f'📄 File Search Results from \'{name}\'',
+                'title': f'File Search Results from \'{name}\'',
                 'type': 'json',
                 'content': display
             }
             for name, display in all_search_results
         ]
         response_dict["tool_status"] = (
-            f"🛠 :grey[_Searched vector stores: {', '.join(db_names)}_]"
+            f":grey[_Searched vector stores: {', '.join(db_names)}_]"
         )
 
     st.session_state.messages.append(response_dict)
@@ -221,14 +221,14 @@ def direct_process_prompt(prompt, state, config):
         # Step 0: Run input guardrails
         if input_shields:
             guardrail_status = state.containers.tool_status.empty()
-            guardrail_status.markdown("🛡️ :grey[_Running input guardrail check..._]")
+            guardrail_status.markdown(":grey[_Running input guardrail check..._]")
             is_blocked, violation_msg, blocked_shield = run_input_shields(
                 llama_stack_api.client, input_shields, prompt
             )
             if is_blocked:
                 guardrail_status.empty()
                 blocked_msg = f"**Input Guardrail Triggered** (`{blocked_shield}`): {violation_msg}"
-                st.warning(blocked_msg, icon="🛡️")
+                st.warning(blocked_msg)
                 state.guardrail_blocked = blocked_msg
                 state.full_response = ""
                 save_direct_response_to_session(state, [])
@@ -249,7 +249,7 @@ def direct_process_prompt(prompt, state, config):
         # Update tool status to final state
         if all_search_results:
             db_names = [name for name, _ in all_search_results]
-            status_msg = f"🛠 :grey[_Searched vector stores: {', '.join(db_names)}_]"
+            status_msg = f":grey[_Searched vector stores: {', '.join(db_names)}_]"
             state.tool_status = status_msg
 
         # Step 2: Build messages (with or without RAG context)
@@ -275,7 +275,7 @@ def direct_process_prompt(prompt, state, config):
         # Step 5: Run output guardrails
         if output_shields and state.full_response:
             guardrail_status = state.containers.tool_status.empty()
-            guardrail_status.markdown("🛡️ :grey[_Running output guardrail check..._]")
+            guardrail_status.markdown(":grey[_Running output guardrail check..._]")
             is_blocked, violation_msg, blocked_shield = run_output_shields(
                 llama_stack_api.client, output_shields, prompt, state.full_response
             )
@@ -284,7 +284,7 @@ def direct_process_prompt(prompt, state, config):
                 blocked_msg = f"**Output Guardrail Triggered** (`{blocked_shield}`): {violation_msg}"
                 state.containers.clear_tools()
                 state.containers.message.empty()
-                st.warning(blocked_msg, icon="🛡️")
+                st.warning(blocked_msg)
                 state.guardrail_blocked = blocked_msg
                 state.full_response = ""
                 save_direct_response_to_session(state, [])

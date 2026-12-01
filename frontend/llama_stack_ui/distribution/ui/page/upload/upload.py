@@ -57,7 +57,7 @@ def _build_dropdown_options(vdb_list):
     Returns:
         tuple: (create_new_option, dropdown_options)
     """
-    create_new_option = "➕ Create New"
+    create_new_option = "Create New"
 
     if vdb_list:
         existing_vdbs = [get_vector_db_name(v) for v in vdb_list]
@@ -95,7 +95,7 @@ def _sync_vector_db_selection(dropdown_options, vdb_list):
 def upload_page():
     """Page to upload documents and manage vector databases for RAG."""
     render_brand_header()
-    st.title("📄 Upload Documents")
+    st.title("Upload documents")
 
     _init_upload_page_session_state()
     _show_status("creation_status", "creation_message")
@@ -128,7 +128,7 @@ def upload_page():
                 break
 
         _show_existing_documents_table(selected_vector_db, selected_vdb_obj)
-        st.subheader(f"📁 Upload Documents to '{selected_vector_db}'")
+        st.subheader(f"Upload documents to '{selected_vector_db}'")
         _show_document_upload_ui(selected_vector_db, selected_vdb_obj)
 
 
@@ -487,7 +487,7 @@ def _show_existing_documents_table(vector_db_name, vector_db_obj=None):
             files = _get_documents_from_vector_store(vector_db_id)
 
             if files:
-                st.subheader(f"📄 Documents in '{vector_db_name}'")
+                st.subheader(f"Documents in '{vector_db_name}'")
                 source_names = _get_file_sources(files)
                 _render_documents_table(files, source_names)
 
