@@ -1,3 +1,0 @@
-dotenv
-openai
-llama-stack-client>=0.2.9,<0.2.23
