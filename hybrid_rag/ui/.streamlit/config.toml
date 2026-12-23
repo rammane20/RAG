@@ -1,0 +1,34 @@
+# Upgraded FantaCo Hybrid RAG Assist Streamlit theme
+# Keeps the repo's signature minimal palette while tightening typography and surfaces.
+
+[theme]
+base = "light"
+primaryColor = "#4CAF4F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7FA"
+textColor = "#18191F"
+font = "sans serif"
+
+baseRadius = "small"
+buttonRadius = "small"
+borderColor = "#E5E7EB"
+grayTextColor = "#717171"
+grayBackgroundColor = "#F5F7FA"
+linkColor = "#3E9142"
+
+headingFontSizes = ["1.75rem", "1.25rem", "1.05rem", "0.95rem", "0.9rem", "0.85rem"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+
+[theme.sidebar]
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+borderColor = "#E5E7EB"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

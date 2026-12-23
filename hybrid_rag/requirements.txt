@@ -1,0 +1,32 @@
+# Pinned versions verified against PyPI JSON API for Python 3.12 (also >=3.11 compatible)
+# Verify latest docs if upgrading:
+#   https://pypi.org/project/fastapi/
+#   https://pypi.org/project/streamlit/
+#   https://pypi.org/project/chromadb/
+#   https://pypi.org/project/sentence-transformers/
+#   https://pypi.org/project/rank-bm25/
+#   https://pypi.org/project/pypdf/
+#   https://pypi.org/project/python-docx/
+#   https://pypi.org/project/openai/
+
+fastapi==0.168.4
+uvicorn==0.58.0
+python-multipart==0.0.37
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+
+streamlit==1.69.0
+requests==2.34.2
+
+chromadb==1.5.9
+sentence-transformers==6.3.0
+rank-bm25==0.2.2
+
+pypdf==7.4.2
+python-docx==1.2.0
+
+openai==3.76.1
+
+httpx==0.29.0
+pytest==9.2.0

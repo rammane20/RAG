@@ -1,0 +1,24 @@
+FantaCo Quick Reference & Glossary (Internal Knowledge Base Note)
+Last Updated: December 2026
+Format: Plain text (.txt) reference sheet
+
+Key Internal Contacts:
+- Service Desk (IT, laptops, VPN, MFA resets): Extension 4357 or ticket in ServiceHub.
+- People Team (benefits, leave, onboarding policies): Slack channel #people-help or people@fantaco.example.
+- Payroll and Expense Reimbursements: payroll@fantaco.example.
+- Sales Operations (deal exceptions and discount desk): Submit before sending quotes to customers.
+
+Core Acronyms & Systems:
+- RRF (Reciprocal Rank Fusion): Combines BM25 keyword ranks and ChromaDB vector ranks using 1 / (k + rank).
+- CRM: Single source of truth for sales opportunities, stages, close dates, and approved quotes.
+- GlobalSecure VPN: Required when accessing HR or Finance systems outside the office network.
+- Identity Portal: Self-service password portal (14+ characters, rotate every 90 days, no reuse of last 5).
+- CloudSync: FantaCo desktop and mobile file synchronization client for Windows, Mac, iOS, and Android.
+- TechGear Pro 14 / 16: Standard company laptops running Windows 11 Pro (14-inch) or Fedora Linux (16-inch).
+
+Quick Policy Reminders:
+- Security awareness training must be completed within Day 1-2 of onboarding.
+- Benefits enrollment window is 30 days from start date (FantaCo pays 80% employee / 60% dependent premiums).
+- Lost or stolen company devices must be reported within one hour for remote wipe.
+- Formal Purchase Orders (PO) are required above $1,000; three competitive bids are required above $5,000.
+- Vendor gifts, favors, or entertainment exceeding $100 are strictly prohibited.

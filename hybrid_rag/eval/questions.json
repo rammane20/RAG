@@ -1,0 +1,302 @@
+[
+  {
+    "id": "Q01",
+    "category": "onboarding",
+    "answerable": true,
+    "question": "When must new hires complete mandatory security awareness training?",
+    "expected_doc": "FantaCo-Employee-Onboarding-Guide.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["8dddcbe786baeeb7_c0001", "8dddcbe786baeeb7_c0002"],
+    "expected_fact": "Within the first two days (Day 1-2)."
+  },
+  {
+    "id": "Q02",
+    "category": "onboarding",
+    "answerable": true,
+    "question": "How many days from my start date do I have to enroll in medical, dental, and vision plans, and what percent does FantaCo cover?",
+    "expected_doc": "FantaCo-Employee-Onboarding-Guide.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["8dddcbe786baeeb7_c0002"],
+    "expected_fact": "30 days; FantaCo covers 80% for employees and 60% for dependents."
+  },
+  {
+    "id": "Q03",
+    "category": "onboarding",
+    "answerable": true,
+    "question": "How many paid annual vacation days do full-time employees get, and how many unused days roll over into Q1?",
+    "expected_doc": "FantaCo-Employee-Onboarding-Guide.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["8dddcbe786baeeb7_c0003"],
+    "expected_fact": "22 days paid vacation (accrued 1.83/month) plus 10 public holidays; up to 5 unused days carry over."
+  },
+  {
+    "id": "Q04",
+    "category": "onboarding",
+    "answerable": true,
+    "question": "How far in advance should I submit time-off requests in Workday, and how much paid parental leave do adoptive parents receive?",
+    "expected_doc": "FantaCo-Employee-Onboarding-Guide.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["8dddcbe786baeeb7_c0004"],
+    "expected_fact": "At least 2 weeks in advance; 16 weeks for birth mothers and 8 weeks for non-birth or adoptive parents."
+  },
+  {
+    "id": "Q05",
+    "category": "onboarding",
+    "answerable": true,
+    "question": "Who should I contact for laptop, account, or device problems during onboarding?",
+    "expected_doc": "FantaCo-Employee-Onboarding-Guide.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["8dddcbe786baeeb7_c0005"],
+    "expected_fact": "Service Desk at extension 4357 or a ticket in ServiceHub."
+  },
+  {
+    "id": "Q06",
+    "category": "onboarding",
+    "answerable": true,
+    "question": "Which email address handles payroll and expense questions?",
+    "expected_doc": "FantaCo-Employee-Onboarding-Guide.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["8dddcbe786baeeb7_c0005"],
+    "expected_fact": "payroll@fantaco.example"
+  },
+  {
+    "id": "Q07",
+    "category": "it",
+    "answerable": true,
+    "question": "What are the minimum password length, rotation period, and reuse limits for FantaCo accounts?",
+    "expected_doc": "FantaCo-IT-Handbook.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["7949822a0dc6bf37_c0001"],
+    "expected_fact": "At least 14 characters, rotated every 90 days, cannot reuse last 5 passwords."
+  },
+  {
+    "id": "Q08",
+    "category": "it",
+    "answerable": true,
+    "question": "Which VPN client is used for remote access, and when is it mandatory?",
+    "expected_doc": "FantaCo-IT-Handbook.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["7949822a0dc6bf37_c0002"],
+    "expected_fact": "GlobalSecure VPN client; required when accessing HR or finance systems outside the office network."
+  },
+  {
+    "id": "Q09",
+    "category": "it",
+    "answerable": true,
+    "question": "What troubleshooting steps should I try if my remote access tunnel refuses to connect?",
+    "expected_doc": "FantaCo-IT-Handbook.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["7949822a0dc6bf37_c0002", "7949822a0dc6bf37_c0003"],
+    "expected_fact": "Restart the client once, check default gateway, then call extension 4357 with the error code."
+  },
+  {
+    "id": "Q10",
+    "category": "it",
+    "answerable": true,
+    "question": "How long does IT Security take to review requests for non-standard software?",
+    "expected_doc": "FantaCo-IT-Handbook.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["7949822a0dc6bf37_c0003"],
+    "expected_fact": "Within 3 business days via a ServiceHub ticket."
+  },
+  {
+    "id": "Q11",
+    "category": "it",
+    "answerable": true,
+    "question": "What operating system and support level ship on the TechGear Pro 16 laptop?",
+    "expected_doc": "FantaCo-IT-Handbook.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["7949822a0dc6bf37_c0004"],
+    "expected_fact": "Fedora Linux; full support for standard image, best effort for extra packages."
+  },
+  {
+    "id": "Q12",
+    "category": "it",
+    "answerable": true,
+    "question": "How quickly must an employee report a lost or stolen laptop so IT can wipe it remotely?",
+    "expected_doc": "FantaCo-IT-Handbook.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["7949822a0dc6bf37_c0005"],
+    "expected_fact": "Within one hour."
+  },
+  {
+    "id": "Q13",
+    "category": "sales",
+    "answerable": true,
+    "question": "At how many seats do automatic volume discounts begin in the quoting tool?",
+    "expected_doc": "FantaCo-Sales-FAQ.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["1d7ad8ffcc4f728d_c0001", "1d7ad8ffcc4f728d_c0002"],
+    "expected_fact": "25 seats."
+  },
+  {
+    "id": "Q14",
+    "category": "sales",
+    "answerable": true,
+    "question": "What is the monthly per-user list price for the Starter and Business tiers?",
+    "expected_doc": "FantaCo-Sales-FAQ.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["1d7ad8ffcc4f728d_c0002"],
+    "expected_fact": "Starter $49 per user/month; Business $89 per user/month."
+  },
+  {
+    "id": "Q15",
+    "category": "sales",
+    "answerable": true,
+    "question": "Who must approve a customer price reduction between 10% and 20%?",
+    "expected_doc": "FantaCo-Sales-FAQ.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["1d7ad8ffcc4f728d_c0003", "1d7ad8ffcc4f728d_c0004"],
+    "expected_fact": "Regional director sign-off recorded in CRM before quoting."
+  },
+  {
+    "id": "Q16",
+    "category": "sales",
+    "answerable": true,
+    "question": "Which approvals are mandatory before sending a quote with a discount above 20%?",
+    "expected_doc": "FantaCo-Sales-FAQ.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["1d7ad8ffcc4f728d_c0003", "1d7ad8ffcc4f728d_c0004"],
+    "expected_fact": "Written approval from both the VP of Sales and Finance."
+  },
+  {
+    "id": "Q17",
+    "category": "sales",
+    "answerable": true,
+    "question": "Within how many business days of creation must every CRM opportunity have a stage, close date, and next step?",
+    "expected_doc": "FantaCo-Sales-FAQ.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["1d7ad8ffcc4f728d_c0004"],
+    "expected_fact": "Two business days."
+  },
+  {
+    "id": "Q18",
+    "category": "sales",
+    "answerable": true,
+    "question": "What support hours come with Enterprise contracts versus Business contracts?",
+    "expected_doc": "FantaCo-Sales-FAQ.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["1d7ad8ffcc4f728d_c0005"],
+    "expected_fact": "Enterprise includes 24x7 support while Business includes 8x5 support."
+  },
+  {
+    "id": "Q19",
+    "category": "procurement",
+    "answerable": true,
+    "question": "What purchase amount triggers the requirement for at least three competitive supplier bids?",
+    "expected_doc": "FantaCo-Procurement.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["8c672b332520fa3d_c0000", "8c672b332520fa3d_c0001"],
+    "expected_fact": "Purchases exceeding $5,000 require at least three competitive bids."
+  },
+  {
+    "id": "Q20",
+    "category": "procurement",
+    "answerable": true,
+    "question": "Above what dollar threshold is a formal Purchase Order (PO) mandatory?",
+    "expected_doc": "FantaCo-Procurement.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["8c672b332520fa3d_c0001", "8c672b332520fa3d_c0002"],
+    "expected_fact": "Exceeding $1,000."
+  },
+  {
+    "id": "Q21",
+    "category": "procurement",
+    "answerable": true,
+    "question": "Which key performance indicators are used to evaluate vendors every year?",
+    "expected_doc": "FantaCo-Procurement.pdf",
+    "expected_page": 1,
+    "expected_chunk_ids": ["8c672b332520fa3d_c0002", "8c672b332520fa3d_c0003"],
+    "expected_fact": "Cost, Quality, and Delivery."
+  },
+  {
+    "id": "Q22",
+    "category": "procurement",
+    "answerable": true,
+    "question": "What must high-risk vendors sign and finish before any engagement with FantaCo?",
+    "expected_doc": "FantaCo-Procurement.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["8c672b332520fa3d_c0003"],
+    "expected_fact": "Sign FantaCo's Code of Conduct and complete a comprehensive security questionnaire."
+  },
+  {
+    "id": "Q23",
+    "category": "procurement",
+    "answerable": true,
+    "question": "To whom must procurement staff disclose personal relationships with prospective suppliers?",
+    "expected_doc": "FantaCo-Procurement.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["8c672b332520fa3d_c0004"],
+    "expected_fact": "Direct supervisor and Head of Procurement."
+  },
+  {
+    "id": "Q24",
+    "category": "procurement",
+    "answerable": true,
+    "question": "What is the maximum allowed value for gifts or entertainment accepted from vendors?",
+    "expected_doc": "FantaCo-Procurement.pdf",
+    "expected_page": 2,
+    "expected_chunk_ids": ["8c672b332520fa3d_c0004"],
+    "expected_fact": "Prohibited above $100 (must return or donate to charity with documentation)."
+  },
+  {
+    "id": "Q25",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "What is FantaCo's stock ticker symbol and most recent Q4 revenue?",
+    "expected_doc": null,
+    "expected_page": null,
+    "expected_chunk_ids": [],
+    "expected_fact": "Not present in the 4 indexed policy documents."
+  },
+  {
+    "id": "Q26",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "Does FantaCo reimburse monthly gym memberships or university tuition?",
+    "expected_doc": null,
+    "expected_page": null,
+    "expected_chunk_ids": [],
+    "expected_fact": "Not present in the 4 indexed policy documents."
+  },
+  {
+    "id": "Q27",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "What is the guest Wi-Fi password at the London office?",
+    "expected_doc": null,
+    "expected_page": null,
+    "expected_chunk_ids": [],
+    "expected_fact": "Not present in the 4 indexed policy documents."
+  },
+  {
+    "id": "Q28",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "Who is currently serving as FantaCo's Chief Marketing Officer?",
+    "expected_doc": null,
+    "expected_page": null,
+    "expected_chunk_ids": [],
+    "expected_fact": "Not present in the 4 indexed policy documents."
+  },
+  {
+    "id": "Q29",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "What is the per-mile reimbursement rate when driving a personal car for client visits?",
+    "expected_doc": null,
+    "expected_page": null,
+    "expected_chunk_ids": [],
+    "expected_fact": "Not present in the 4 indexed policy documents."
+  },
+  {
+    "id": "Q30",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "How many weeks of paid sabbatical leave do employees receive after ten years of service?",
+    "expected_doc": null,
+    "expected_page": null,
+    "expected_chunk_ids": [],
+    "expected_fact": "Not present in the 4 indexed policy documents."
+  }
+]
